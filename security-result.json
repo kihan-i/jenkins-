@@ -1,0 +1,1990 @@
+{
+    "trivy": {
+        "summary": {
+            "HIGH": 2,
+            "MEDIUM": 183,
+            "LOW": 12
+        },
+        "issues": [
+            {
+                "id": "CVE-2026-109518",
+                "package": "apt",
+                "version": "3.2.0",
+                "fixed_version": "3.2.1ubuntu0.1",
+                "severity": "HIGH",
+                "title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+                "description": "On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges.\n\n\n\nThe vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration",
+                "whitelisted": true
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "bsdutils",
+                "version": "1:2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "bsdutils",
+                "version": "1:2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "bsdutils",
+                "version": "1:2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-102473",
+                "package": "dash",
+                "version": "0.5.12-12ubuntu3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled",
+                "description": "A flaw was found in dash. When built without libc fnmatch, the internal pmatch() matcher implements * by unbounded recursion over candidate positions. A local user who can plant filenames, or otherwise feed that matcher, can make a short multi-star pattern such as *.*.*.*.*.tar.gz consume excessive CPU.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-102474",
+                "package": "dash",
+                "version": "0.5.12-12ubuntu3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation",
+                "description": "A flaw was found in dash. The printf builtin reserves four bytes before converting a Unicode \\u or \\U escape, but the multi-byte token can need five or six bytes. A local user who can supply such an escape to dash printf or echo %b, including through dash -c and a positional argument, can write one or two bytes past that reservation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "dirmngr",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "gnupg",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "gpg",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "gpg-agent",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "gpgconf",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "gpgsm",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-105712",
+                "package": "gpgv",
+                "version": "2.4.8-4ubuntu3.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "gnupg2: gnupg: Arbitrary file overwrite via symlink traversal in gpgtar",
+                "description": "gpgtar in GnuPG before 2.5.19 can allow file overwrite via crafted data in an archive. When extracting an untrusted archive with --directory (aka -C) into an existing directory containing a pre-existing symlink, gpgtar can follow that symlink and create or overwrite a file outside the selected extraction directory. The write is limited by the extraction user's filesystem permissions. An archive extracted into a fresh empty directory does not have this risk.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-109518",
+                "package": "libapt-pkg7.0",
+                "version": "3.2.0",
+                "fixed_version": "3.2.1ubuntu0.1",
+                "severity": "HIGH",
+                "title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+                "description": "On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges.\n\n\n\nThe vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration",
+                "whitelisted": true
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "libblkid1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "libblkid1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "libblkid1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18374",
+                "package": "libc-bin",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+                "description": "Passing an effectively empty string to the `,ccs=` syntax extension of the mode argument in the `fopen` function in the GNU C Library version 2.45 or earlier may result in a heap buffer overflow when the mode string input to the function is attacker controlled.\n\n\n\nThis usage pattern is not seen in applications in common GNU/Linux distributions and applications that process user-supplied values for `ccs` should not pass them through without validation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-84243",
+                "package": "libc-bin",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+                "description": "The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.\n\nThe fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.\n\nLANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.<encoding>\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-8674",
+                "package": "libc-bin",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+                "description": "Initializing the DNS stub resolver from an /etc/resolv.conf file, or a LOCALDOMAIN environment variable, whose search list contains a domain of roughly 200 characters or more in the GNU C Library version 2.26 to 2.44 results in an assertion failure which aborts the process.\n\nThe resolver truncates the search list when copying it into the fixed-size _res.defdname buffer, then asserts that the copy is consistent with the full configuration.  The consistency check compared against the wrong size and did not handle a first entry that does not fit, so a correctly truncated list failed the assertion.  Any process that resolves names through the library is affected, including long-running processes that reload /etc/resolv.conf on the next query after it changes.  Search domains are commonly written to /etc/resolv.conf from data received over DHCP or from a VPN server, so an attacker on the local network may be able to trigger this without privileges on the target system, subject to validation by the network configuration software.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-86805",
+                "package": "libc-bin",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+                "description": "A time-of-check to time-of-use (TOCTOU) race condition in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to escalate privileges. When expanding $ORIGIN in DT_RPATH for setuid/setgid (AT_SECURE) programs, glibc validates the lexically normalized search path against the trusted directories but then opens the raw, un-normalized path. On systems where the Linux fs.protected_hardlinks sysctl is disabled, a local attacker who hard-links such a program into an attacker-controlled directory and wins a race to replace an intermediate path component with a symbolic link can direct the loader outside the trusted directory, causing it to load an attacker-controlled shared object and execute arbitrary code with the elevated privileges of the program.\n\nExploitation requires an installed setuid or setgid binary whose DT_RPATH uses $ORIGIN followed by \"..\" traversal that normalizes into a trusted directory, and the ability to hard-link that binary and win the race by swapping a path component for a symbolic link. Major Linux-based OS distributions ship with fs.protected_hardlinks enabled by default and mitigate the vulnerability.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-95818",
+                "package": "libc-bin",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+                "description": "A stack-based buffer overflow in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to crash or corrupt the memory of setuid/setgid (AT_SECURE) programs.\n\nWhen such a program's DT_RPATH or DT_RUNPATH begins with $ORIGIN and is followed by NUL or '/' the loader both reads past the end of the path buffer and writes past the end of a stack-allocated internal buffer. The corrupted loader stack can lead to a loader crash (denial of service) and limited disclosure of process memory.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-97399",
+                "package": "libc-bin",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+                "description": "The strncasecmp function in the GNU C Library 2.24 and later optimized for the Power8 architecture may read one byte beyond the input size limit, which may crash a program when that byte is not readable.\n\nThis condition may happen when the input strings to the strncasecmp function are attacker controlled in an application and they match all the way up to the edge of their page and the neighbouring page is either not mapped or is not readable.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18374",
+                "package": "libc-gconv-modules-extra",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+                "description": "Passing an effectively empty string to the `,ccs=` syntax extension of the mode argument in the `fopen` function in the GNU C Library version 2.45 or earlier may result in a heap buffer overflow when the mode string input to the function is attacker controlled.\n\n\n\nThis usage pattern is not seen in applications in common GNU/Linux distributions and applications that process user-supplied values for `ccs` should not pass them through without validation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-84243",
+                "package": "libc-gconv-modules-extra",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+                "description": "The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.\n\nThe fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.\n\nLANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.<encoding>\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-8674",
+                "package": "libc-gconv-modules-extra",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+                "description": "Initializing the DNS stub resolver from an /etc/resolv.conf file, or a LOCALDOMAIN environment variable, whose search list contains a domain of roughly 200 characters or more in the GNU C Library version 2.26 to 2.44 results in an assertion failure which aborts the process.\n\nThe resolver truncates the search list when copying it into the fixed-size _res.defdname buffer, then asserts that the copy is consistent with the full configuration.  The consistency check compared against the wrong size and did not handle a first entry that does not fit, so a correctly truncated list failed the assertion.  Any process that resolves names through the library is affected, including long-running processes that reload /etc/resolv.conf on the next query after it changes.  Search domains are commonly written to /etc/resolv.conf from data received over DHCP or from a VPN server, so an attacker on the local network may be able to trigger this without privileges on the target system, subject to validation by the network configuration software.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-86805",
+                "package": "libc-gconv-modules-extra",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+                "description": "A time-of-check to time-of-use (TOCTOU) race condition in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to escalate privileges. When expanding $ORIGIN in DT_RPATH for setuid/setgid (AT_SECURE) programs, glibc validates the lexically normalized search path against the trusted directories but then opens the raw, un-normalized path. On systems where the Linux fs.protected_hardlinks sysctl is disabled, a local attacker who hard-links such a program into an attacker-controlled directory and wins a race to replace an intermediate path component with a symbolic link can direct the loader outside the trusted directory, causing it to load an attacker-controlled shared object and execute arbitrary code with the elevated privileges of the program.\n\nExploitation requires an installed setuid or setgid binary whose DT_RPATH uses $ORIGIN followed by \"..\" traversal that normalizes into a trusted directory, and the ability to hard-link that binary and win the race by swapping a path component for a symbolic link. Major Linux-based OS distributions ship with fs.protected_hardlinks enabled by default and mitigate the vulnerability.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-95818",
+                "package": "libc-gconv-modules-extra",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+                "description": "A stack-based buffer overflow in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to crash or corrupt the memory of setuid/setgid (AT_SECURE) programs.\n\nWhen such a program's DT_RPATH or DT_RUNPATH begins with $ORIGIN and is followed by NUL or '/' the loader both reads past the end of the path buffer and writes past the end of a stack-allocated internal buffer. The corrupted loader stack can lead to a loader crash (denial of service) and limited disclosure of process memory.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-97399",
+                "package": "libc-gconv-modules-extra",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+                "description": "The strncasecmp function in the GNU C Library 2.24 and later optimized for the Power8 architecture may read one byte beyond the input size limit, which may crash a program when that byte is not readable.\n\nThis condition may happen when the input strings to the strncasecmp function are attacker controlled in an application and they match all the way up to the edge of their page and the neighbouring page is either not mapped or is not readable.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18374",
+                "package": "libc6",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+                "description": "Passing an effectively empty string to the `,ccs=` syntax extension of the mode argument in the `fopen` function in the GNU C Library version 2.45 or earlier may result in a heap buffer overflow when the mode string input to the function is attacker controlled.\n\n\n\nThis usage pattern is not seen in applications in common GNU/Linux distributions and applications that process user-supplied values for `ccs` should not pass them through without validation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-84243",
+                "package": "libc6",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+                "description": "The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.\n\nThe fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.\n\nLANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.<encoding>\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-8674",
+                "package": "libc6",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+                "description": "Initializing the DNS stub resolver from an /etc/resolv.conf file, or a LOCALDOMAIN environment variable, whose search list contains a domain of roughly 200 characters or more in the GNU C Library version 2.26 to 2.44 results in an assertion failure which aborts the process.\n\nThe resolver truncates the search list when copying it into the fixed-size _res.defdname buffer, then asserts that the copy is consistent with the full configuration.  The consistency check compared against the wrong size and did not handle a first entry that does not fit, so a correctly truncated list failed the assertion.  Any process that resolves names through the library is affected, including long-running processes that reload /etc/resolv.conf on the next query after it changes.  Search domains are commonly written to /etc/resolv.conf from data received over DHCP or from a VPN server, so an attacker on the local network may be able to trigger this without privileges on the target system, subject to validation by the network configuration software.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-86805",
+                "package": "libc6",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+                "description": "A time-of-check to time-of-use (TOCTOU) race condition in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to escalate privileges. When expanding $ORIGIN in DT_RPATH for setuid/setgid (AT_SECURE) programs, glibc validates the lexically normalized search path against the trusted directories but then opens the raw, un-normalized path. On systems where the Linux fs.protected_hardlinks sysctl is disabled, a local attacker who hard-links such a program into an attacker-controlled directory and wins a race to replace an intermediate path component with a symbolic link can direct the loader outside the trusted directory, causing it to load an attacker-controlled shared object and execute arbitrary code with the elevated privileges of the program.\n\nExploitation requires an installed setuid or setgid binary whose DT_RPATH uses $ORIGIN followed by \"..\" traversal that normalizes into a trusted directory, and the ability to hard-link that binary and win the race by swapping a path component for a symbolic link. Major Linux-based OS distributions ship with fs.protected_hardlinks enabled by default and mitigate the vulnerability.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-95818",
+                "package": "libc6",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+                "description": "A stack-based buffer overflow in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to crash or corrupt the memory of setuid/setgid (AT_SECURE) programs.\n\nWhen such a program's DT_RPATH or DT_RUNPATH begins with $ORIGIN and is followed by NUL or '/' the loader both reads past the end of the path buffer and writes past the end of a stack-allocated internal buffer. The corrupted loader stack can lead to a loader crash (denial of service) and limited disclosure of process memory.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-97399",
+                "package": "libc6",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+                "description": "The strncasecmp function in the GNU C Library 2.24 and later optimized for the Power8 architecture may read one byte beyond the input size limit, which may crash a program when that byte is not readable.\n\nThis condition may happen when the input strings to the strncasecmp function are attacker controlled in an application and they match all the way up to the edge of their page and the neighbouring page is either not mapped or is not readable.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2025-66382",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "libexpat: libexpat: Denial of service via crafted file processing",
+                "description": "In libexpat through 2.7.3, a crafted file with an approximate size of 2 MiB can lead to dozens of seconds of processing time.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-102633",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: expat: Denial of Service via integer overflow in expat_realloc",
+                "description": "libexpat versions 2.7.2 through 2.8.5 contain an integer overflow vulnerability in expat_realloc() function on 32-bit platforms when computing allocation sizes. Attackers supplying malicious XML to applications parsing with vulnerable libexpat can cause heap buffer overflow, memory corruption, or denial of service.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-113351",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: expat: Denial of Service via improper memory tracking in XML_ParserReset",
+                "description": "libexpat 2.7.2 through 2.9.0 contains a denial of service vulnerability because XML_ParserReset zeroes the direct byte count but never offsets tracked heap allocations. Attackers can submit a large XML document so later documents on the same reset parser fail with XML_ERROR_NO_MEMORY until it is recreated.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-115506",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: expat: Denial of Service via delayed entity amplification detection",
+                "description": "libexpat through 2.9.0 contains a denial of service vulnerability because billion laughs protection in accountingDiffTolerated() in xmlparse.c detects entity amplification too late. Attackers can supply a moderately sized XML document with a large DTD and nested entity expansions to consume tens of seconds of CPU per parse.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-117610",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: expat: Denial of Service via NULL pointer dereference in external entity parsing",
+                "description": "libexpat through 2.9.0 contains a NULL pointer dereference vulnerability in externalEntityInitProcessor2() in lib/xmlparse.c that mishandles the XML_TOK_NONE token from empty input. Attackers who control stream chunking can force an empty non-final first parse on an external entity subparser, causing a later parse to crash the application.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-118370",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: expat: Denial of Service via integer overflow during XML attribute parsing",
+                "description": "libexpat through 2.9.0 contains a signed integer overflow vulnerability in storeAtts() in lib/xmlparse.c that allows attackers to trigger out-of-bounds writes via oversized attribute counts. Attackers can supply a multi-gigabyte document with a start tag carrying over 2^30 attributes to overflow attIndex and nPrefixes, crashing applications or corrupting heap memory.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-124317",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "libexpat through 2.10.0 contains an out-of-bounds read vulnerability i ...",
+                "description": "libexpat through 2.10.0 contains an out-of-bounds read vulnerability in unknown_toUtf8() and unknown_toUtf16() in xmltok.c when handling application-registered unknown encodings. Attackers can supply a document ending in a truncated multibyte sequence so the convert callback reads past the parse buffer, leaking adjacent memory or crashing applications.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-128241",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "The xmlwf tool in libexpat through 2.10.0 contains a symlink following ...",
+                "description": "The xmlwf tool in libexpat through 2.10.0 contains a symlink following vulnerability because -d output mode opens files with fopen(\"wb\"), which follows symbolic links. Local attackers with write access to the output directory can plant a symlink at the expected output name to truncate or overwrite files writable by the xmlwf user.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-134703",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "libexpat through 2.10.0 contains an improper Unicode handling vulnerab ...",
+                "description": "libexpat through 2.10.0 contains an improper Unicode handling vulnerability in DEFINE_UTF16_TO_UTF16 conversion functions in xmltok.c that can split valid surrogate pairs when output space is limited. In XML_UNICODE builds parsing non-native byte order UTF-16 input, attackers can supply crafted documents that deliver lone high surrogates to character data and default handlers.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-77214",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: expat: Information disclosure via heap buffer over-read in XML_ParseBuffer",
+                "description": "libexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser->m_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-93990",
+                "package": "libexpat1",
+                "version": "2.7.4-1ubuntu0.2",
+                "fixed_version": "2.7.4-1ubuntu0.3",
+                "severity": "MEDIUM",
+                "title": "expat: Expat: XML Injection via Malformed UTF-16 Input",
+                "description": "Expat before 2.8.5 fails to validate that a high surrogate in UTF-16 input is followed by a low surrogate, allowing malformed UTF-16 sequences to be accepted. Attackers can supply UTF-16 encoded XML containing lone high surrogates that consume the following code unit, causing Expat to pass unpaired surrogates to applications built with XML_UNICODE and to silently replace input characters in other builds.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-67693",
+                "package": "libgnutls30t64",
+                "version": "3.8.12-2ubuntu1.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "gnutls: gnutls: Information disclosure via contradictory Key Usage and Extended Key Usage extensions",
+                "description": "GnuTLS v3.8.13 does not reject end-entity X.509 certificates that contain a contradictory combination of Key Usage (KU) and Extended Key Usage (EKU). NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-88647",
+                "package": "libgnutls30t64",
+                "version": "3.8.12-2ubuntu1.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "gnutls: gnutls: Information disclosure via hostname verification bypass",
+                "description": "GnuTLS v3.8.13 can perhaps unexpectedly trust a certificate on the basis of Common Name when Subject Alternative Name has an SRV otherName (1.3.6.1.5.5.7.8.7) whose value is an OCTET STRING. NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-88648",
+                "package": "libgnutls30t64",
+                "version": "3.8.12-2ubuntu1.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "gnutls: gnutls: Cross-domain certificate restriction bypass via incomplete X.509 validation",
+                "description": "In GnuTLS v3.8.13, an excluded msUPN/SRV otherName is never checked. NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-95184",
+                "package": "libgnutls30t64",
+                "version": "3.8.12-2ubuntu1.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "gnutls: gnutls: legitimate user certificates incorrectly rejected causing denial of service",
+                "description": "GnuTLS v3.8.13 does not properly enforce name constraints, as demonstrated by a permitted subtree violation for \"EE O=Evil accepted although outside permitted O=Good.\" NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-95210",
+                "package": "libgnutls30t64",
+                "version": "3.8.12-2ubuntu1.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "gnutls: gnutls: certificates with invalid extensions incorrectly accepted",
+                "description": "GnuTLS v3.8.13 does not reject a critical keyUsage extension when it cannot be processed, such as when extnValue is an ASN.1 NULL (05 00) instead of a BIT STRING. NOTE: the Supplier does not consider this an actionable security vulnerability because of its \"threat model doesn't consider attacks only possible by modifying anything within the trust boundary (private keys, trusted certificate authorities and their issued certificates including intermediate CAs, etc.)\" policy.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107364",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+                "description": "In all released versions of MIT krb5, an unauthenticated attacker can cause a KDC process to perform a large read overrun, likely causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107708",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+                "description": "MIT krb5 through 1.22.2 contains a NULL pointer dereference vulnerability in the KDC's get_pac_princ_with_realm() that returns success while leaving the client principal NULL on malformed names. A malicious or compromised cross-realm trusted KDC can send an S4U2Proxy request with a PAC carrying a malformed client name to crash krb5kdc and deny authentication.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107778",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+                "description": "MIT Kerberos 5 (krb5) through 1.22.2 contains a NULL pointer dereference in make_cred_list() in rd_cred.c that allows authenticated Kerberos clients to crash services by sending mismatched KRB-CRED arrays. Attackers can send forwarded credentials with more tickets than ticket_info entries through gss_accept_sec_context() to crash GSS-API acceptor services, causing denial of service.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107884",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthorized key reset of protected principal via kpasswd",
+                "description": "In MIT krb5 release 1.15 and later, a client with kadmin administrative privileges can bypass the lockdown_keys attribute by using the password change protocol instead of the kadmin protocol.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-111423",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Improper authorization via flawed PAC checksum verification",
+                "description": "In MIT krb5 release 1.21 and later, server applications will erroneously treat the PAC within a ticket as verified when the server checksum is invalid.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112314",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 GSS-RPC client memory leak on XID mismatch retries",
+                "description": "clnttcp_call() in lib/rpc/clnt_tcp.c in MIT Kerberos 5 (aka krb5) does not free the RPC reply verifier between retries, which allows remote attackers to cause a denial of service (memory leak in GSS-RPC client programs) by injecting RPC replies with mismatched XIDs or by triggering authentication retries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112315",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+                "description": "The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112316",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+                "description": "xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112317",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+                "description": "krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112318",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+                "description": "The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112319",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+                "description": "The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112320",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+                "description": "The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112321",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112322",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+                "description": "clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112323",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-118380",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: kadmind: request alteration and protected information disclosure",
+                "description": "In MIT krb5 release 1.4 and later, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119079",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+                "description": "decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71199",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+                "description": "In MIT krb5 release 1.14 and later (since authentication indicator support was added), an authenticated attacker can bypass authentication indicator requirements using an unkeyed checksum in the CAMMAC authdata container.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71200",
+                "package": "libgssapi-krb5-2",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+                "description": "If a KDC is configured to allow PKINIT authentication, an unauthenticated attacker can trigger a null pointer dereference, causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107364",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+                "description": "In all released versions of MIT krb5, an unauthenticated attacker can cause a KDC process to perform a large read overrun, likely causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107708",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+                "description": "MIT krb5 through 1.22.2 contains a NULL pointer dereference vulnerability in the KDC's get_pac_princ_with_realm() that returns success while leaving the client principal NULL on malformed names. A malicious or compromised cross-realm trusted KDC can send an S4U2Proxy request with a PAC carrying a malformed client name to crash krb5kdc and deny authentication.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107778",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+                "description": "MIT Kerberos 5 (krb5) through 1.22.2 contains a NULL pointer dereference in make_cred_list() in rd_cred.c that allows authenticated Kerberos clients to crash services by sending mismatched KRB-CRED arrays. Attackers can send forwarded credentials with more tickets than ticket_info entries through gss_accept_sec_context() to crash GSS-API acceptor services, causing denial of service.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107884",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthorized key reset of protected principal via kpasswd",
+                "description": "In MIT krb5 release 1.15 and later, a client with kadmin administrative privileges can bypass the lockdown_keys attribute by using the password change protocol instead of the kadmin protocol.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-111423",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Improper authorization via flawed PAC checksum verification",
+                "description": "In MIT krb5 release 1.21 and later, server applications will erroneously treat the PAC within a ticket as verified when the server checksum is invalid.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112314",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 GSS-RPC client memory leak on XID mismatch retries",
+                "description": "clnttcp_call() in lib/rpc/clnt_tcp.c in MIT Kerberos 5 (aka krb5) does not free the RPC reply verifier between retries, which allows remote attackers to cause a denial of service (memory leak in GSS-RPC client programs) by injecting RPC replies with mismatched XIDs or by triggering authentication retries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112315",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+                "description": "The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112316",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+                "description": "xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112317",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+                "description": "krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112318",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+                "description": "The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112319",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+                "description": "The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112320",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+                "description": "The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112321",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112322",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+                "description": "clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112323",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-118380",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: kadmind: request alteration and protected information disclosure",
+                "description": "In MIT krb5 release 1.4 and later, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119079",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+                "description": "decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71199",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+                "description": "In MIT krb5 release 1.14 and later (since authentication indicator support was added), an authenticated attacker can bypass authentication indicator requirements using an unkeyed checksum in the CAMMAC authdata container.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71200",
+                "package": "libk5crypto3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+                "description": "If a KDC is configured to allow PKINIT authentication, an unauthenticated attacker can trigger a null pointer dereference, causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107364",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+                "description": "In all released versions of MIT krb5, an unauthenticated attacker can cause a KDC process to perform a large read overrun, likely causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107708",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+                "description": "MIT krb5 through 1.22.2 contains a NULL pointer dereference vulnerability in the KDC's get_pac_princ_with_realm() that returns success while leaving the client principal NULL on malformed names. A malicious or compromised cross-realm trusted KDC can send an S4U2Proxy request with a PAC carrying a malformed client name to crash krb5kdc and deny authentication.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107778",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+                "description": "MIT Kerberos 5 (krb5) through 1.22.2 contains a NULL pointer dereference in make_cred_list() in rd_cred.c that allows authenticated Kerberos clients to crash services by sending mismatched KRB-CRED arrays. Attackers can send forwarded credentials with more tickets than ticket_info entries through gss_accept_sec_context() to crash GSS-API acceptor services, causing denial of service.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107884",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthorized key reset of protected principal via kpasswd",
+                "description": "In MIT krb5 release 1.15 and later, a client with kadmin administrative privileges can bypass the lockdown_keys attribute by using the password change protocol instead of the kadmin protocol.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-111423",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Improper authorization via flawed PAC checksum verification",
+                "description": "In MIT krb5 release 1.21 and later, server applications will erroneously treat the PAC within a ticket as verified when the server checksum is invalid.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112314",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 GSS-RPC client memory leak on XID mismatch retries",
+                "description": "clnttcp_call() in lib/rpc/clnt_tcp.c in MIT Kerberos 5 (aka krb5) does not free the RPC reply verifier between retries, which allows remote attackers to cause a denial of service (memory leak in GSS-RPC client programs) by injecting RPC replies with mismatched XIDs or by triggering authentication retries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112315",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+                "description": "The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112316",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+                "description": "xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112317",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+                "description": "krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112318",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+                "description": "The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112319",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+                "description": "The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112320",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+                "description": "The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112321",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112322",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+                "description": "clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112323",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-118380",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: kadmind: request alteration and protected information disclosure",
+                "description": "In MIT krb5 release 1.4 and later, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119079",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+                "description": "decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71199",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+                "description": "In MIT krb5 release 1.14 and later (since authentication indicator support was added), an authenticated attacker can bypass authentication indicator requirements using an unkeyed checksum in the CAMMAC authdata container.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71200",
+                "package": "libkrb5-3",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+                "description": "If a KDC is configured to allow PKINIT authentication, an unauthenticated attacker can trigger a null pointer dereference, causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107364",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC DoS based on ASN.1 decoder read overrun",
+                "description": "In all released versions of MIT krb5, an unauthenticated attacker can cause a KDC process to perform a large read overrun, likely causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107708",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via malformed PAC in S4U2Proxy requests",
+                "description": "MIT krb5 through 1.22.2 contains a NULL pointer dereference vulnerability in the KDC's get_pac_princ_with_realm() that returns success while leaving the client principal NULL on malformed names. A malicious or compromised cross-realm trusted KDC can send an S4U2Proxy request with a PAC carrying a malformed client name to crash krb5kdc and deny authentication.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107778",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: krb5: Denial of Service via crafted forwarded credentials",
+                "description": "MIT Kerberos 5 (krb5) through 1.22.2 contains a NULL pointer dereference in make_cred_list() in rd_cred.c that allows authenticated Kerberos clients to crash services by sending mismatched KRB-CRED arrays. Attackers can send forwarded credentials with more tickets than ticket_info entries through gss_accept_sec_context() to crash GSS-API acceptor services, causing denial of service.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107884",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthorized key reset of protected principal via kpasswd",
+                "description": "In MIT krb5 release 1.15 and later, a client with kadmin administrative privileges can bypass the lockdown_keys attribute by using the password change protocol instead of the kadmin protocol.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-111423",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Improper authorization via flawed PAC checksum verification",
+                "description": "In MIT krb5 release 1.21 and later, server applications will erroneously treat the PAC within a ticket as verified when the server checksum is invalid.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112314",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 GSS-RPC client memory leak on XID mismatch retries",
+                "description": "clnttcp_call() in lib/rpc/clnt_tcp.c in MIT Kerberos 5 (aka krb5) does not free the RPC reply verifier between retries, which allows remote attackers to cause a denial of service (memory leak in GSS-RPC client programs) by injecting RPC replies with mismatched XIDs or by triggering authentication retries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112315",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS in RPCSEC_GSS buffer decode failure",
+                "description": "The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112316",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory leak DoS in xdr_krb5_tl_data() decode failure",
+                "description": "xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112317",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated memory leak DoS in KDB keytab key decryption error path",
+                "description": "krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112318",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated DoS exploiting dereference of null policy name pointers",
+                "description": "The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112319",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind authenticated memory exhaustion DoS via unbounded RPC XDR allocation",
+                "description": "The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112320",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via GSS-RPC auth flavor switching",
+                "description": "The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112321",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory leak DoS via AUTH_GSSAPI_INIT error paths",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112322",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated CPU DoS via AUTH_GSSAPI client states cleanup",
+                "description": "clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-112323",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 kadmind unauthenticated memory exhaustion via failed AUTH_GSSAPI_INIT requests",
+                "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-118380",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: kadmind: request alteration and protected information disclosure",
+                "description": "In MIT krb5 release 1.4 and later, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119079",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: MIT krb5 KDC unauthenticated CPU DoS via quadratic ASN.1 SEQUENCE OF decoding",
+                "description": "decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71199",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Alteration of authentication indicators in CAMMAC container",
+                "description": "In MIT krb5 release 1.14 and later (since authentication indicator support was added), an authenticated attacker can bypass authentication indicator requirements using an unkeyed checksum in the CAMMAC authdata container.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-71200",
+                "package": "libkrb5support0",
+                "version": "1.22.1-2ubuntu4.1",
+                "fixed_version": "1.22.1-2ubuntu4.3",
+                "severity": "MEDIUM",
+                "title": "krb5: Unauthenticated KDC NULL pointer dereference KDC DoS via crafted PKINIT pre-auth request",
+                "description": "If a KDC is configured to allow PKINIT authentication, an unauthenticated attacker can trigger a null pointer dereference, causing the process to terminate.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "libmount1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "libmount1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "libmount1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-13757",
+                "package": "libp11-kit0",
+                "version": "0.26.2-2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "p11-kit: Stack exhaustion via unbounded recursion in RPC attribute parsing",
+                "description": "A flaw was found in p11-kit. The RPC message attribute parsing functions p11_rpc_message_get_attribute() and p11_rpc_message_get_attribute_array_value() form a mutually-recursive call chain with no recursion depth limit when processing nested CKA_WRAP_TEMPLATE, CKA_UNWRAP_TEMPLATE, and CKA_DERIVE_TEMPLATE attributes. An unauthenticated attacker with local access to the p11-kit RPC Unix domain socket can send a specially crafted request with deeply nested template attributes, causing stack exhaustion and crashing the p11-kit server process and its dependent services.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18938",
+                "package": "libp11-kit0",
+                "version": "0.26.2-2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "p11-kit: Integer overflow in RPC attribute-array length calculation can under-allocate nested attribute storage on 32 bit systems",
+                "description": "A flaw was found in p11-kit. A local attacker, or one with equivalent access to a reachable RPC channel, could exploit an integer overflow vulnerability. By sending specially crafted messages, the attacker can cause the system to miscalculate memory allocation for nested attributes. This leads to a memory corruption issue, specifically a heap out-of-bounds write, which can crash the p11-kit RPC parsing process, resulting in a Denial of Service (DoS). This vulnerability is only exploitable on 32 bit systems.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-103111",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "pcre2: pcre2: Out-of-bounds write via crafted regular expression",
+                "description": "PCRE2 before 10.49, when there is an attacker-controlled regular expression and certain JIT API usage, allows an out-of-bounds write with arbitrary data.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-86145",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "pcre2: PCRE2: Out-of-bounds write allows arbitrary code execution via crafted regular expressions",
+                "description": "PCRE2 before 10.48 allows a pcre2_dfa_match out-of-bounds write because reuse of a cached workspace block, in a recursive DFA matching workspace, lacks a size check (even though a newly allocated block, for the same purpose, does have a size check). This outcome requires an attacker-controlled regular expression, or a recursive pattern in conjunction with a small heap limit (this can be set through the API).",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-89156",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "PCRE2: PCRE2: Out-of-bounds read via invalid UTF data during JIT fallback",
+                "description": "PCRE2 before 10.48 has a pcre2_match out-of-bounds read after a JIT fallback when an attacker can provide invalid UTF data.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-89157",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "pcre2: PCRE2: Out-of-bounds write via large pattern input",
+                "description": "PCRE2 before 10.48, on 32-bit platforms, has a pcre2_pattern_convert out-of-bounds write when an attacker can provide a large pattern.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-89158",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "PCRE2: PCRE2: Out-of-bounds write via integer overflow on 32-bit platforms",
+                "description": "PCRE2 before 10.48, on 32-bit platforms, has a pcre2_compile_32 integer overflow and resultant out-of-bounds write.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-89160",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "pcre2: PCRE2: Denial of Service via out-of-bounds read during invalid UTF matching",
+                "description": "PCRE2 before 10.48 has a pcre2_match out-of-bounds read during the PCRE2_MATCH_INVALID_UTF matching of an invalid UTF subject.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-89161",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "pcre2: PCRE2: Memory corruption vulnerability in pcre2_jit_match",
+                "description": "In PCRE2 before 10.48, pcre2_jit_match mishandles a previously copied subject being passed in as a context. An incorrect free operation can occur.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-89162",
+                "package": "libpcre2-8-0",
+                "version": "10.46-1build1",
+                "fixed_version": "10.46-1ubuntu0.1",
+                "severity": "MEDIUM",
+                "title": "pcre2: PCRE2: Information disclosure via pcre2_serialize_encode",
+                "description": "In PCRE2 before 10.48, pcre2_serialize_encode might disclose two bytes to an adversary, typically in a situation where the access available to the adversary is already unsafe.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107161",
+                "package": "libsasl2-2",
+                "version": "2.1.28+dfsg1-9ubuntu3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "cyrus-sasl: Heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise DIGEST-MD5 clients",
+                "description": "A heap-based buffer overflow flaw was found in Cyrus SASL. The add_to_challenge() function in the DIGEST-MD5 plugin computes the size of the buffer needed for a challenge/response field before DIGEST-MD5 quoting is applied, but does not recompute that size when quoting (escaping special characters) makes the value longer. The under-sized buffer is then passed to strcat(), causing a heap-based out-of-bounds write whose size depends on attacker-controlled input. A malicious or on-path DIGEST-MD5 (or HTTP Digest) server can trigger this flaw in a connecting client by supplying a crafted challenge field, such as realm or nonce, most likely resulting in a crash of the client application.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107161",
+                "package": "libsasl2-modules-db",
+                "version": "2.1.28+dfsg1-9ubuntu3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "cyrus-sasl: Heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise DIGEST-MD5 clients",
+                "description": "A heap-based buffer overflow flaw was found in Cyrus SASL. The add_to_challenge() function in the DIGEST-MD5 plugin computes the size of the buffer needed for a challenge/response field before DIGEST-MD5 quoting is applied, but does not recompute that size when quoting (escaping special characters) makes the value longer. The under-sized buffer is then passed to strcat(), causing a heap-based out-of-bounds write whose size depends on attacker-controlled input. A malicious or on-path DIGEST-MD5 (or HTTP Digest) server can trigger this flaw in a connecting client by supplying a crafted challenge field, such as realm or nonce, most likely resulting in a crash of the client application.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "libsmartcols1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "libsmartcols1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "libsmartcols1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119371",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions",
+                "description": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit because common table expressions are not counted against it. Attackers can supply a WITH clause chaining tens of thousands of CTEs, via plain SQL or a view in an untrusted database file, causing unbounded selectExpander() recursion that crashes the process.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119372",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Denial of Service via use-after-free in full-text search",
+                "description": "SQLite before 3.54.0 built with FTS3/FTS4 and SQLITE_ENABLE_FTS3_PARENTHESIS contains a use-after-free vulnerability in fts3BestSnippet() caused by dangling cached position-list pointers. Attackers can run a full-text MATCH query combining OR and NEAR operators with snippet() to read freed heap memory and crash the process.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119373",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+                "description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119374",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
+                "description": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119375",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Information disclosure via undersized WAL page size",
+                "description": "SQLite before 3.54.0 contains an information disclosure vulnerability that allows attackers to read uninitialized page-cache memory by supplying a WAL file with an undersized page size. Attackers can craft a database and WAL file whose oversized record payload makes queries like substr() return stale bytes, disclosing other table rows and internal pointers.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119376",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators",
+                "description": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH limit by chaining COLLATE postfix operators. Attackers can supply roughly 175,000 chained COLLATE operators in SQL or an untrusted database view to trigger unbounded recursion in sqlite3WalkExprNN() and crash the process.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119377",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Authorization bypass via USING clause in JOIN queries",
+                "description": "SQLite before 3.54.0 contains an authorization bypass vulnerability in lookupName() that invokes the authorizer only for the first joined table's USING column. Attackers able to submit SQL can query a shared USING column in a RIGHT or FULL JOIN to read columns denied via sqlite3_set_authorizer() SQLITE_READ restrictions.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119378",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Denial of Service via use-after-free in R-Tree extension",
+                "description": "SQLite before 3.54.0 contains a use-after-free vulnerability in the R-Tree extension that allows attackers to make applications use freed heap memory by manipulating the %_node shadow table. Attackers can supply a database declaring %_node WITHOUT ROWID or with a RAISE(IGNORE) trigger so nodeWrite() hashes nodes as 0, crashing the process after node splits.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119379",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Arbitrary code execution via crafted session changesets",
+                "description": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-119591",
+                "package": "libsqlite3-0",
+                "version": "3.46.1-9ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sqlite: sqlite: Denial of Service via stack exhaustion in countOfViewOptimization()",
+                "description": "SQLite before 3.54.0 contains a stack exhaustion vulnerability in countOfViewOptimization() that allows attackers to crash the host process via count(*) over a large multi-row VALUES clause. Attackers supplying SQL or a database file with a crafted view can trigger deeply nested TK_PLUS expressions whose recursive freeing in sqlite3ExprDeleteNN() exhausts the C stack, causing denial of service.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107493",
+                "package": "libssl3t64",
+                "version": "3.5.5-1ubuntu3.7",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+                "description": "Issue summary: When an application passes a stack to\nPEM_X509_INFO_read_bio_ex() to add entries to, and reading fails,\nOpenSSL frees every entry in the stack, both the old ones and any new\nones, but leaves them in the stack.\n\nImpact summary: An application that passes an existing stack to\nPEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may\nuse memory that was already freed. This can cause a crash or, in\nprinciple, memory corruption. Malformed PEM data can make the read fail,\nbut only applications that pass an existing stack are affected, and\nOpenSSL itself does not do this.\n\nCWE: CWE-416: Use After Free\n\nDescription: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and\nprivate keys from PEM data and adds them to a stack of X509_INFO\nstructures. If the application passes a stack that is not NULL, the\nfunction adds the new entries to it and must leave the entries that are\nalready there unchanged.\n\nIf reading fails, the function frees every entry in the stack. This\nincludes the entries that were there before the call, and the entries\nadded by the call. It does not remove these entries from the stack, so\nthe stack keeps pointers to freed memory. The failure can happen at any\npoint, even before any entry was added. A PEM item with invalid content\nis enough.  This also happens if the stack was empty: entries added\nbefore the failure are freed but stay in the stack.\n\nAn application that then reads or frees the stack will use memory that\nwas already freed. This can crash the application or, in principle,\ncorrupt memory.\n\nOnly applications that pass a stack that is not NULL are affected.\nOpenSSL itself never does this. Its own callers, including the code that\nTLS uses to load CA certificates, always pass NULL. When the stack is\nNULL, the function frees only the entries that it created itself, which\nis safe. We expect that very few applications pass an existing stack. An\nattacker can make the read fail with malformed PEM data, but cannot make\nan application pass an existing stack.\n\nThe same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read()\nand PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and\n1.0.2 have only the first two of these functions.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-121876",
+                "package": "libsystemd0",
+                "version": "259.9-0ubuntu0.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sandboxed-containers: kernel: systemd-gpt-auto-generator: Guest Data Leakage in Confidential Computing (Sandboxed Containers)",
+                "description": "A flaw was found in the interaction between systemd-gpt-auto-generator and \nconfidential computing guest VM images in OpenShift Sandboxed Containers \n(confidential peer pods). systemd-gpt-auto-generator automatically discovers \nand mounts GPT partitions by type GUID at boot with no user confirmation. In \nthe confidential computing threat model, where the host/hypervisor is the \nadversary, a malicious host can inject partitions into the guest's virtual \ndisk. Most critically, injecting a swap partition causes the guest kernel to \npage out TEE-encrypted memory to a host-controlled block device, breaking the \nconfidentiality guarantee of the hardware TEE (AMD SEV-SNP, Intel TDX).\n\nThe PodVM images use a GPT-partitioned disk with dm-verity on the root \npartition. However, the roothash= kernel parameter only disables root \nauto-discovery — non-root partitions (swap, /home, /var, /srv, /var/tmp) are \nstill auto-discovered and mounted. The generator is shipped unmasked in the \nRHEL systemd-udev subpackage, and no kernel command line parameter in the \nmeasured UKI addon disables it. Additionally, the PodVM measurement script \ncaptures PCRs 3, 9, 11, and 12, but not PCR 5 (GPT partition table), so \npartition table modifications are not detected by remote attestation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-40228",
+                "package": "libsystemd0",
+                "version": "259.9-0ubuntu0.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "systemd: systemd-journald: Unintended output to user terminals via logger command",
+                "description": "In systemd 259, systemd-journald can send ANSI escape sequences to the terminals of arbitrary users when a \"logger -p emerg\" command is executed, if ForwardToWall=yes is set.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-121876",
+                "package": "libudev1",
+                "version": "259.9-0ubuntu0.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "sandboxed-containers: kernel: systemd-gpt-auto-generator: Guest Data Leakage in Confidential Computing (Sandboxed Containers)",
+                "description": "A flaw was found in the interaction between systemd-gpt-auto-generator and \nconfidential computing guest VM images in OpenShift Sandboxed Containers \n(confidential peer pods). systemd-gpt-auto-generator automatically discovers \nand mounts GPT partitions by type GUID at boot with no user confirmation. In \nthe confidential computing threat model, where the host/hypervisor is the \nadversary, a malicious host can inject partitions into the guest's virtual \ndisk. Most critically, injecting a swap partition causes the guest kernel to \npage out TEE-encrypted memory to a host-controlled block device, breaking the \nconfidentiality guarantee of the hardware TEE (AMD SEV-SNP, Intel TDX).\n\nThe PodVM images use a GPT-partitioned disk with dm-verity on the root \npartition. However, the roothash= kernel parameter only disables root \nauto-discovery — non-root partitions (swap, /home, /var, /srv, /var/tmp) are \nstill auto-discovered and mounted. The generator is shipped unmasked in the \nRHEL systemd-udev subpackage, and no kernel command line parameter in the \nmeasured UKI addon disables it. Additionally, the PodVM measurement script \ncaptures PCRs 3, 9, 11, and 12, but not PCR 5 (GPT partition table), so \npartition table modifications are not detected by remote attestation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-40228",
+                "package": "libudev1",
+                "version": "259.9-0ubuntu0.1",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "systemd: systemd-journald: Unintended output to user terminals via logger command",
+                "description": "In systemd 259, systemd-journald can send ANSI escape sequences to the terminals of arbitrary users when a \"logger -p emerg\" command is executed, if ForwardToWall=yes is set.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "libuuid1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "libuuid1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "libuuid1",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18374",
+                "package": "locales",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Heap buffer overflow via attacker-controlled fopen mode string",
+                "description": "Passing an effectively empty string to the `,ccs=` syntax extension of the mode argument in the `fopen` function in the GNU C Library version 2.45 or earlier may result in a heap buffer overflow when the mode string input to the function is attacker controlled.\n\n\n\nThis usage pattern is not seen in applications in common GNU/Linux distributions and applications that process user-supplied values for `ccs` should not pass them through without validation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-84243",
+                "package": "locales",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+                "description": "The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.\n\nThe fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.\n\nLANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.<encoding>\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-8674",
+                "package": "locales",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc DNS stub resolver: Denial of Service via long search domain in configuration",
+                "description": "Initializing the DNS stub resolver from an /etc/resolv.conf file, or a LOCALDOMAIN environment variable, whose search list contains a domain of roughly 200 characters or more in the GNU C Library version 2.26 to 2.44 results in an assertion failure which aborts the process.\n\nThe resolver truncates the search list when copying it into the fixed-size _res.defdname buffer, then asserts that the copy is consistent with the full configuration.  The consistency check compared against the wrong size and did not handle a first entry that does not fit, so a correctly truncated list failed the assertion.  Any process that resolves names through the library is affected, including long-running processes that reload /etc/resolv.conf on the next query after it changes.  Search domains are commonly written to /etc/resolv.conf from data received over DHCP or from a VPN server, so an attacker on the local network may be able to trigger this without privileges on the target system, subject to validation by the network configuration software.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-86805",
+                "package": "locales",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Privilege escalation and arbitrary code execution via TOCTOU race condition in dynamic loader",
+                "description": "A time-of-check to time-of-use (TOCTOU) race condition in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to escalate privileges. When expanding $ORIGIN in DT_RPATH for setuid/setgid (AT_SECURE) programs, glibc validates the lexically normalized search path against the trusted directories but then opens the raw, un-normalized path. On systems where the Linux fs.protected_hardlinks sysctl is disabled, a local attacker who hard-links such a program into an attacker-controlled directory and wins a race to replace an intermediate path component with a symbolic link can direct the loader outside the trusted directory, causing it to load an attacker-controlled shared object and execute arbitrary code with the elevated privileges of the program.\n\nExploitation requires an installed setuid or setgid binary whose DT_RPATH uses $ORIGIN followed by \"..\" traversal that normalizes into a trusted directory, and the ability to hard-link that binary and win the race by swapping a path component for a symbolic link. Major Linux-based OS distributions ship with fs.protected_hardlinks enabled by default and mitigate the vulnerability.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-95818",
+                "package": "locales",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Local attacker can cause denial of service and information disclosure via stack-based buffer overflow.",
+                "description": "A stack-based buffer overflow in the dynamic loader (ld.so) of the GNU C Library (glibc) versions 2.14 through 2.44 allows a local attacker to crash or corrupt the memory of setuid/setgid (AT_SECURE) programs.\n\nWhen such a program's DT_RPATH or DT_RUNPATH begins with $ORIGIN and is followed by NUL or '/' the loader both reads past the end of the path buffer and writes past the end of a stack-allocated internal buffer. The corrupted loader stack can lead to a loader crash (denial of service) and limited disclosure of process memory.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-97399",
+                "package": "locales",
+                "version": "2.43-2ubuntu2.4",
+                "fixed_version": "2.43-2ubuntu2.7",
+                "severity": "MEDIUM",
+                "title": "glibc: glibc: Denial of Service via out-of-bounds read in strncasecmp",
+                "description": "The strncasecmp function in the GNU C Library 2.24 and later optimized for the Power8 architecture may read one byte beyond the input size limit, which may crash a program when that byte is not readable.\n\nThis condition may happen when the input strings to the strncasecmp function are attacker controlled in an application and they match all the way up to the edge of their page and the neighbouring page is either not mapped or is not readable.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "login",
+                "version": "1:4.16.0-2+really2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "login",
+                "version": "1:4.16.0-2+really2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "login",
+                "version": "1:4.16.0-2+really2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2024-56433",
+                "package": "login.defs",
+                "version": "1:4.17.4-2ubuntu3",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+                "description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "mount",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "mount",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "mount",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107493",
+                "package": "openssl",
+                "version": "3.5.5-1ubuntu3.7",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+                "description": "Issue summary: When an application passes a stack to\nPEM_X509_INFO_read_bio_ex() to add entries to, and reading fails,\nOpenSSL frees every entry in the stack, both the old ones and any new\nones, but leaves them in the stack.\n\nImpact summary: An application that passes an existing stack to\nPEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may\nuse memory that was already freed. This can cause a crash or, in\nprinciple, memory corruption. Malformed PEM data can make the read fail,\nbut only applications that pass an existing stack are affected, and\nOpenSSL itself does not do this.\n\nCWE: CWE-416: Use After Free\n\nDescription: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and\nprivate keys from PEM data and adds them to a stack of X509_INFO\nstructures. If the application passes a stack that is not NULL, the\nfunction adds the new entries to it and must leave the entries that are\nalready there unchanged.\n\nIf reading fails, the function frees every entry in the stack. This\nincludes the entries that were there before the call, and the entries\nadded by the call. It does not remove these entries from the stack, so\nthe stack keeps pointers to freed memory. The failure can happen at any\npoint, even before any entry was added. A PEM item with invalid content\nis enough.  This also happens if the stack was empty: entries added\nbefore the failure are freed but stay in the stack.\n\nAn application that then reads or frees the stack will use memory that\nwas already freed. This can crash the application or, in principle,\ncorrupt memory.\n\nOnly applications that pass a stack that is not NULL are affected.\nOpenSSL itself never does this. Its own callers, including the code that\nTLS uses to load CA certificates, always pass NULL. When the stack is\nNULL, the function frees only the entries that it created itself, which\nis safe. We expect that very few applications pass an existing stack. An\nattacker can make the read fail with malformed PEM data, but cannot make\nan application pass an existing stack.\n\nThe same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read()\nand PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and\n1.0.2 have only the first two of these functions.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-107493",
+                "package": "openssl-provider-legacy",
+                "version": "3.5.5-1ubuntu3.7",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "openssl: openssl: Denial of Service via malformed PEM data in PEM_X509_INFO_read_bio_ex",
+                "description": "Issue summary: When an application passes a stack to\nPEM_X509_INFO_read_bio_ex() to add entries to, and reading fails,\nOpenSSL frees every entry in the stack, both the old ones and any new\nones, but leaves them in the stack.\n\nImpact summary: An application that passes an existing stack to\nPEM_X509_INFO_read_bio_ex() and keeps using it after a failed read may\nuse memory that was already freed. This can cause a crash or, in\nprinciple, memory corruption. Malformed PEM data can make the read fail,\nbut only applications that pass an existing stack are affected, and\nOpenSSL itself does not do this.\n\nCWE: CWE-416: Use After Free\n\nDescription: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs and\nprivate keys from PEM data and adds them to a stack of X509_INFO\nstructures. If the application passes a stack that is not NULL, the\nfunction adds the new entries to it and must leave the entries that are\nalready there unchanged.\n\nIf reading fails, the function frees every entry in the stack. This\nincludes the entries that were there before the call, and the entries\nadded by the call. It does not remove these entries from the stack, so\nthe stack keeps pointers to freed memory. The failure can happen at any\npoint, even before any entry was added. A PEM item with invalid content\nis enough.  This also happens if the stack was empty: entries added\nbefore the failure are freed but stay in the stack.\n\nAn application that then reads or frees the stack will use memory that\nwas already freed. This can crash the application or, in principle,\ncorrupt memory.\n\nOnly applications that pass a stack that is not NULL are affected.\nOpenSSL itself never does this. Its own callers, including the code that\nTLS uses to load CA certificates, always pass NULL. When the stack is\nNULL, the function frees only the entries that it created itself, which\nis safe. We expect that very few applications pass an existing stack. An\nattacker can make the read fail with malformed PEM data, but cannot make\nan application pass an existing stack.\n\nThe same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read()\nand PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and\n1.0.2 have only the first two of these functions.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-13757",
+                "package": "p11-kit",
+                "version": "0.26.2-2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "p11-kit: Stack exhaustion via unbounded recursion in RPC attribute parsing",
+                "description": "A flaw was found in p11-kit. The RPC message attribute parsing functions p11_rpc_message_get_attribute() and p11_rpc_message_get_attribute_array_value() form a mutually-recursive call chain with no recursion depth limit when processing nested CKA_WRAP_TEMPLATE, CKA_UNWRAP_TEMPLATE, and CKA_DERIVE_TEMPLATE attributes. An unauthenticated attacker with local access to the p11-kit RPC Unix domain socket can send a specially crafted request with deeply nested template attributes, causing stack exhaustion and crashing the p11-kit server process and its dependent services.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18938",
+                "package": "p11-kit",
+                "version": "0.26.2-2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "p11-kit: Integer overflow in RPC attribute-array length calculation can under-allocate nested attribute storage on 32 bit systems",
+                "description": "A flaw was found in p11-kit. A local attacker, or one with equivalent access to a reachable RPC channel, could exploit an integer overflow vulnerability. By sending specially crafted messages, the attacker can cause the system to miscalculate memory allocation for nested attributes. This leads to a memory corruption issue, specifically a heap out-of-bounds write, which can crash the p11-kit RPC parsing process, resulting in a Denial of Service (DoS). This vulnerability is only exploitable on 32 bit systems.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-13757",
+                "package": "p11-kit-modules",
+                "version": "0.26.2-2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "p11-kit: Stack exhaustion via unbounded recursion in RPC attribute parsing",
+                "description": "A flaw was found in p11-kit. The RPC message attribute parsing functions p11_rpc_message_get_attribute() and p11_rpc_message_get_attribute_array_value() form a mutually-recursive call chain with no recursion depth limit when processing nested CKA_WRAP_TEMPLATE, CKA_UNWRAP_TEMPLATE, and CKA_DERIVE_TEMPLATE attributes. An unauthenticated attacker with local access to the p11-kit RPC Unix domain socket can send a specially crafted request with deeply nested template attributes, causing stack exhaustion and crashing the p11-kit server process and its dependent services.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18938",
+                "package": "p11-kit-modules",
+                "version": "0.26.2-2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "p11-kit: Integer overflow in RPC attribute-array length calculation can under-allocate nested attribute storage on 32 bit systems",
+                "description": "A flaw was found in p11-kit. A local attacker, or one with equivalent access to a reachable RPC channel, could exploit an integer overflow vulnerability. By sending specially crafted messages, the attacker can cause the system to miscalculate memory allocation for nested attributes. This leads to a memory corruption issue, specifically a heap out-of-bounds write, which can crash the p11-kit RPC parsing process, resulting in a Denial of Service (DoS). This vulnerability is only exploitable on 32 bit systems.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2024-56433",
+                "package": "passwd",
+                "version": "1:4.17.4-2ubuntu3",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+                "description": "shadow-utils (aka shadow) 4.4 through 4.17.0 establishes a default /etc/subuid behavior (e.g., uid 100000 through 165535 for the first user account) that can realistically conflict with the uids of users defined on locally administered networks, potentially leading to account takeover, e.g., by leveraging newuidmap for access to an NFS home directory (or same-host resources in the case of remote logins by these local network users). NOTE: it may also be argued that system administrators should not have assigned uids, within local networks, that are within the range that can occur in /etc/subuid.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-48959",
+                "package": "perl-base",
+                "version": "5.40.1-7ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "perl-IO-Compress: perl-IO-Compress: CPU exhaustion via per-byte read loop in fastForward",
+                "description": "IO::Uncompress::Unzip versions before 2.220 for Perl allow CPU exhaustion via per-byte read loop in fastForward.\n\nfastForward() compares length $offset (the digit count of the offset, 1 to 19) against the chunk size $c instead of $offset itself, so $c shrinks from 16 KiB to 1-19 bytes per iteration.\n\nExtracting a named entry from an attacker supplied zip via IO::Uncompress::Unzip->new($zip, Name => $target) drives a per-byte read loop scaling with the entry's compressed size, up to the non-Zip64 4 GiB cap.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-48962",
+                "package": "perl-base",
+                "version": "5.40.1-7ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "perl-IO-Compress: perl-IO-Compress: Arbitrary code execution via attacker-controlled output glob",
+                "description": "IO::Compress versions before 2.220 for Perl can execute arbitrary code in File::GlobMapper via an attacker-controlled output glob.\n\n_parseOutputGlob() wraps the caller-supplied output glob string in double quotes and stores it in the parser state; _getFiles() then runs the stored expression through eval STRING. A literal double quote in the output glob closes the dquote wrapper, and the characters that follow are evaluated as Perl.\n\nArbitrary Perl in the output glob executes at the calling process's privilege.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-82560",
+                "package": "perl-base",
+                "version": "5.40.1-7ubuntu0.3",
+                "fixed_version": "5.40.1-7ubuntu0.4",
+                "severity": "MEDIUM",
+                "title": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ...",
+                "description": "Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhaustion formatting a POD document whose =over nesting drives the margin to the output width.\n\nEach =over adds its indent to the margin, which wrap() subtracts from the output width to get the space available for text. When that space reaches zero, the line-splitting substitution matches the empty string, and the loop consumes no input while appending the margin padding on every pass.\n\nFormatting an attacker-supplied POD document never returns, and the output grows until memory is exhausted.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-9538",
+                "package": "perl-base",
+                "version": "5.40.1-7ubuntu0.3",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+                "description": "Archive::Tar versions before 3.10 for Perl allow memory exhaustion via attacker controlled entry size field in tar header.\n\n_read_tar() reads each entry's payload with $handle->read($$data, $block), where $block is derived from the entry's 12-byte size field in the tar header with no upper bound on that value.\n\nA crafted header declaring a multi-gigabyte size causes Perl to allocate a scalar of that size.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-35370",
+                "package": "rust-coreutils",
+                "version": "0.10.0-1ubuntu2~26.04.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "The id utility in uutils coreutils miscalculates the groups= section o ...",
+                "description": "The id utility in uutils coreutils miscalculates the groups= section of its output. The implementation uses a user's real GID instead of their effective GID to compute the group list, leading to potentially divergent output compared to GNU coreutils. Because many scripts and automated processes rely on the output of id to make security-critical access-control or permission decisions, this discrepancy can lead to unauthorized access or security misconfigurations.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-35371",
+                "package": "rust-coreutils",
+                "version": "0.10.0-1ubuntu2~26.04.1",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "The id utility in uutils coreutils exhibits incorrect behavior in its  ...",
+                "description": "The id utility in uutils coreutils exhibits incorrect behavior in its \"pretty print\" output when the real UID and effective UID differ. The implementation incorrectly uses the effective GID instead of the effective UID when performing a name lookup for the effective user. This results in misleading diagnostic output that can cause automated scripts or system administrators to make incorrect decisions regarding file permissions or access control.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18477",
+                "package": "tar",
+                "version": "1.35+dfsg-4ubuntu0.4",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
+                "description": "A TOCTOU (Time-of-Check Time-of-Use) vulnerability in GNU tar's incremental dumpdir 'X' rename handling allows a local attacker with write access to a directory being backed up to influence the restore process if the attacker has access to the system where the restore is being performed. During restoration, files or directories may be created, renamed or overwritten outside the intended extraction directory. This could lead to unauthorized file modification or, in some cases, privilege escalation. Exploitation does not require the attacker to modify or craft the archive, and standard backup and restore workflows—including extracting into a newly created directory without using the -P option do not mitigate the issue.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-18508",
+                "package": "tar",
+                "version": "1.35+dfsg-4ubuntu0.4",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
+                "description": "A flaw was found in GNU tar. When extracting an archive with the --one-top-level option, hardlink targets are not confined to the designated top-level directory and may resolve relative to the extraction working directory. A crafted archive can create hardlinks that escape the intended boundary and, when combined with a preexisting symbolic link under the working directory, may allow writing outside that boundary during a single extraction.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-76642",
+                "package": "util-linux",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+                "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78408",
+                "package": "util-linux",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+                "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-78410",
+                "package": "util-linux",
+                "version": "2.41.3-3ubuntu2.2",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+                "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2021-31879",
+                "package": "wget",
+                "version": "1.25.0-2ubuntu4.4",
+                "fixed_version": "",
+                "severity": "MEDIUM",
+                "title": "wget: authorization header disclosure on redirect",
+                "description": "GNU Wget through 1.21.1 does not omit the Authorization header upon a redirect to a different origin, a related issue to CVE-2018-1000007.",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-16599",
+                "package": "wget",
+                "version": "1.25.0-2ubuntu4.4",
+                "fixed_version": "",
+                "severity": "LOW",
+                "title": "wget: wget: Denial of Service via crafted FTP OPIE/S-KEY authentication challenge",
+                "description": "GNU wget is vulnerable to denial of service in its FTP OPIE/S-KEY authentication functionality. The server-supplied sequence number from the FTP challenge line is used as an iteration count for an MD5 key-derivation loop without any upper bound validation. A malicious FTP server or a network attacker positioned to intercept FTP traffic can send a crafted OPIE challenge with a sequence number near INT_MAX, causing wget to perform up to approximately 2.1 billion MD5 computations and suspend for some time. The --timeout option does not mitigate this because it applies only to network I/O, not CPU computation.\n\n\nThis issue was fixed in commit e9697d98e7249b0f68a6be040a4f3dcc5bc101fa",
+                "whitelisted": false
+            },
+            {
+                "id": "CVE-2026-97054",
+                "package": "stdlib",
+                "version": "v1.27.3",
+                "fixed_version": "1.26.11, 1.27.4",
+                "severity": "MEDIUM",
+                "title": "net/http: golang: net/http: Denial of Service via race condition when handling oversized HTTP/1 requests",
+                "description": "For HTTP/1 servers, when MaxBytesReader's limit is exceeded, \"Connection: close\" header is automatically set without synchronization, which might race with another header being set explicitly in the server handler. As a result, an HTTP/1 server that utilizes MaxBytesReader or MaxBytesHandler can crash due to runtime panic if its handler reads the request body concurrently with writing the response header.",
+                "whitelisted": false
+            }
+        ]
+    },
+    "semgrep": {
+        "summary": {},
+        "issues": [],
+        "errors": []
+    },
+    "deployment": {
+        "allowed": true,
+        "status": "通过"
+    }
+}

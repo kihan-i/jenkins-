@@ -1,0 +1,8 @@
+{
+    "trivy": [
+        "CVE-2026-109518"
+    ],
+    "semgrep": [
+        "java.lang.security.audit.xss"
+    ]
+}
