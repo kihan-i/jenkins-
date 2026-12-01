@@ -185,10 +185,25 @@ semgrep_columns = [
     ("whitelisted", lambda x: "白名单放行" if x["whitelisted"] else "未放行")
 ]
 
-trivy_rows = make_rows(
-    trivy_issues,
+# CRITICAL、HIGH 和 UNKNOWN 默认显示；MEDIUM、LOW 放入折叠区域
+trivy_main_issues = [
+    issue for issue in trivy_issues
+    if issue["severity"] not in ["MEDIUM", "LOW"]
+]
+trivy_medium_low_issues = [
+    issue for issue in trivy_issues
+    if issue["severity"] in ["MEDIUM", "LOW"]
+]
+
+trivy_main_rows = make_rows(
+    trivy_main_issues,
     trivy_columns,
-    "未发现镜像漏洞"
+    "未发现严重、高危或其他等级漏洞"
+)
+trivy_medium_low_rows = make_rows(
+    trivy_medium_low_issues,
+    trivy_columns,
+    "未发现 MEDIUM 和 LOW 等级漏洞"
 )
 
 semgrep_rows = make_rows(
@@ -225,32 +240,114 @@ html_content = f"""<!DOCTYPE html>
 <style>
     * {{ box-sizing: border-box; }}
     body {{
-        margin: 0; padding: 28px;
+        margin: 0;
+        padding: 28px 2%;
         font-family: "Microsoft YaHei", Arial, sans-serif;
-        background: #f4f6fa; color: #263238;
+        background: #f5f7fa;
+        color: #344054;
     }}
-    .container {{ max-width: 1200px; margin: auto; }}
-    h1 {{ margin-bottom: 8px; }}
-    h2 {{ margin-top: 30px; border-left: 4px solid #3977d5; padding-left: 10px; }}
-    .subtitle {{ color: #687386; margin-bottom: 24px; }}
+    .container {{ width: 96%; max-width: 1800px; margin: auto; }}
+    h1 {{ margin-bottom: 8px; color: #263445; }}
+    h2 {{
+        margin-top: 30px;
+        border-left: 4px solid #9aafc5;
+        padding-left: 10px;
+        color: #34495e;
+    }}
+    .subtitle {{ color: #7b8794; margin-bottom: 24px; }}
     .status {{
-        padding: 18px 22px; border-radius: 8px; font-weight: bold;
-        margin: 20px 0; background: #e7f5ec; color: #187442;
+        padding: 18px 22px;
+        border-radius: 8px;
+        font-weight: bold;
+        margin: 20px 0;
+        background: #eaf3ed;
+        color: #477457;
+        border: 1px solid #d5e7da;
     }}
-    .status.failed {{ background: #fdecec; color: #b42318; }}
-    .cards {{ display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 14px; }}
-    .card {{ background: white; padding: 18px; border-radius: 8px; box-shadow: 0 1px 5px #00000010; }}
-    .card .number {{ font-size: 28px; font-weight: bold; margin-top: 8px; }}
+    .status.failed {{
+        background: #f8eded;
+        color: #985858;
+        border-color: #ecdada;
+    }}
+    .cards {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 14px;
+    }}
+    .card {{
+        background: #ffffff;
+        padding: 18px;
+        border: 1px solid #e8edf2;
+        border-radius: 8px;
+    }}
+    .card .number {{
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: 8px;
+        color: #526b83;
+    }}
+    .table-wrap {{
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 12px;
+        background: #ffffff;
+        border: 1px solid #e5eaf0;
+        border-radius: 8px;
+    }}
     table {{
-        width: 100%; border-collapse: collapse; background: white;
-        margin-top: 12px; font-size: 13px; overflow-wrap: anywhere;
+        width: 100%;
+        min-width: 1000px;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 13px;
+        overflow-wrap: anywhere;
     }}
-    th, td {{ padding: 11px; border: 1px solid #e5e9f0; text-align: left; }}
-    th {{ background: #edf2f8; }}
-    tr:nth-child(even) {{ background: #fafbfd; }}
-    .empty {{ text-align: center; color: #687386; padding: 22px; }}
-    ul {{ background: white; padding: 18px 18px 18px 38px; border-radius: 8px; }}
-    .footer {{ color: #7b8493; margin-top: 28px; font-size: 12px; }}
+    th, td {{
+        padding: 12px 10px;
+        border: 1px solid #e7ebf0;
+        text-align: center;
+        vertical-align: middle;
+        line-height: 1.6;
+    }}
+    th {{
+        background: #eaf0f5;
+        color: #46586a;
+        font-weight: 600;
+        white-space: nowrap;
+    }}
+    tr:nth-child(even) {{ background: #f8fafc; }}
+    tr:hover {{ background: #f0f4f8; }}
+    .empty {{ text-align: center; color: #7b8794; padding: 22px; }}
+    .fold-section {{
+        margin-top: 14px;
+        border: 1px solid #e1e7ee;
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+    }}
+    .fold-section summary {{
+        padding: 14px 18px;
+        cursor: pointer;
+        color: #52677d;
+        background: #edf2f6;
+        font-weight: 600;
+        text-align: center;
+        user-select: none;
+    }}
+    .fold-section summary:hover {{ background: #e5ecf2; }}
+    .fold-content {{ padding: 0 12px 12px; }}
+    ul {{
+        background: #ffffff;
+        padding: 18px 18px 18px 38px;
+        border: 1px solid #e8edf2;
+        border-radius: 8px;
+    }}
+    .footer {{ color: #8a95a3; margin-top: 28px; font-size: 12px; text-align: center; }}
+    @media (max-width: 700px) {{
+        body {{ padding: 16px 8px; }}
+        .container {{ width: 100%; }}
+        h1 {{ font-size: 22px; }}
+    }}
 </style>
 </head>
 <body>
@@ -268,34 +365,57 @@ html_content = f"""<!DOCTYPE html>
     </div>
 
     <h2>一、Trivy 镜像漏洞统计</h2>
-    <table>
-        <thead><tr><th>漏洞等级</th><th>数量</th></tr></thead>
-        <tbody>{trivy_summary_rows}</tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>漏洞等级</th><th>数量</th></tr></thead>
+            <tbody>{trivy_summary_rows}</tbody>
+        </table>
+    </div>
 
     <h2>二、Trivy 漏洞详情</h2>
-    <table>
-        <thead><tr>
-            <th>漏洞编号</th><th>等级</th><th>软件包</th>
-            <th>当前版本</th><th>修复版本</th><th>处理状态</th>
-        </tr></thead>
-        <tbody>{trivy_rows}</tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead><tr>
+                <th>漏洞编号</th><th>等级</th><th>软件包</th>
+                <th>当前版本</th><th>修复版本</th><th>处理状态</th>
+            </tr></thead>
+            <tbody>{trivy_main_rows}</tbody>
+        </table>
+    </div>
+
+    <details class="fold-section">
+        <summary>展开 MEDIUM 和 LOW 漏洞详情（共 {len(trivy_medium_low_issues)} 项）</summary>
+        <div class="fold-content">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th>漏洞编号</th><th>等级</th><th>软件包</th>
+                        <th>当前版本</th><th>修复版本</th><th>处理状态</th>
+                    </tr></thead>
+                    <tbody>{trivy_medium_low_rows}</tbody>
+                </table>
+            </div>
+        </div>
+    </details>
 
     <h2>三、Semgrep 源代码问题统计</h2>
-    <table>
-        <thead><tr><th>问题等级</th><th>数量</th></tr></thead>
-        <tbody>{semgrep_summary_rows}</tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>问题等级</th><th>数量</th></tr></thead>
+            <tbody>{semgrep_summary_rows}</tbody>
+        </table>
+    </div>
 
     <h2>四、Semgrep 问题详情</h2>
-    <table>
-        <thead><tr>
-            <th>规则编号</th><th>等级</th><th>文件</th><th>行号</th>
-            <th>问题描述</th><th>修复建议</th><th>处理状态</th>
-        </tr></thead>
-        <tbody>{semgrep_rows}</tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead><tr>
+                <th>规则编号</th><th>等级</th><th>文件</th><th>行号</th>
+                <th>问题描述</th><th>修复建议</th><th>处理状态</th>
+            </tr></thead>
+            <tbody>{semgrep_rows}</tbody>
+        </table>
+    </div>
 
     <h2>五、Semgrep 扫描错误</h2>
     <ul>{error_html}</ul>
