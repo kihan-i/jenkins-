@@ -3,6 +3,6 @@
         
     ],
     "semgrep": [
-        "java.lang.security.audit.xss"
+        
     ]
 }
