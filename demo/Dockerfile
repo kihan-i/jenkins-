@@ -3,7 +3,6 @@ FROM eclipse-temurin:21-jre
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     curl=7.81.0-1ubuntu1.10 \
-    openssl=3.0.2-0ubuntu1.7 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
