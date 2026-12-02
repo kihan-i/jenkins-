@@ -1,10 +1,6 @@
-FROM eclipse-temurin:21-jre
+#FROM eclipse-temurin:21-jre
 
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-    curl=7.81.0-1ubuntu1.10 \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+FROM eclipse-temurin:11-jre-jammy
 
 WORKDIR /app
 
