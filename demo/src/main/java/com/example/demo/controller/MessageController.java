@@ -4,7 +4,7 @@ import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import java.sql.Statement;
+//import java.sql.Statement;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.util.*;
@@ -33,16 +33,16 @@ public class MessageController {
     }
 
 // 仅用于测试 Semgrep SQL 注入扫描规则，不要在生产或联调时调用
-    @GetMapping("/sqli-test")
-    public String testSqli(HttpServletRequest request, Connection connection) throws Exception {
-        String userInput = request.getParameter("id");
+    // @GetMapping("/sqli-test")
+    // public String testSqli(HttpServletRequest request, Connection connection) throws Exception {
+    //     String userInput = request.getParameter("id");
 
-        Statement stmt = connection.createStatement();
-        ResultSet rs = stmt.executeQuery(
-            "SELECT * FROM users WHERE id = '" + userInput + "'"
-        );
-        return rs.toString();
-    }
+    //     Statement stmt = connection.createStatement();
+    //     ResultSet rs = stmt.executeQuery(
+    //         "SELECT * FROM users WHERE id = '" + userInput + "'"
+    //     );
+    //     return rs.toString();
+    // }
 
 
 

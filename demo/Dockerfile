@@ -1,4 +1,5 @@
-FROM eclipse-temurin:21-jre
+# FROM eclipse-temurin:21-jre
+FROM ubuntu:20.04
 
 WORKDIR /app
 
