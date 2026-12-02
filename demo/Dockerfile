@@ -1,6 +1,4 @@
-#FROM eclipse-temurin:21-jre
-
-FROM openjdk:11-jre-buster
+FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
