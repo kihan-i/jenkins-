@@ -3,67 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jenkins 流水线测试</title>
+    <title>简易待办清单</title>
     <style>
+        * { box-sizing: border-box; }
         body {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            background: #f3f6fb;
-            font-family: Arial, "Microsoft YaHei", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+            max-width: 540px;
+            margin: 48px auto;
+            padding: 0 16px;
         }
-        .panel {
-            width: min(90%, 480px);
-            padding: 32px;
-            box-sizing: border-box;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 8px 28px rgba(0,0,0,.08);
-            text-align: center;
+        .card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
         }
-        h1 { color: #243b53; }
-        #result { margin: 22px 0; color: #486581; line-height: 1.8; }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        .sub { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
+        .row { display: flex; gap: 8px; }
+        input[type="text"] {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+        }
         button {
-            border: 0;
-            border-radius: 8px;
-            padding: 12px 22px;
-            color: white;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
             background: #2563eb;
+            color: #fff;
+            font-size: 14px;
             cursor: pointer;
         }
         button:hover { background: #1d4ed8; }
-        .status { color: #15803d; font-weight: bold; }
+        button.danger {
+            background: transparent;
+            color: #dc2626;
+            padding: 4px 8px;
+            font-size: 13px;
+        }
+        button.danger:hover { background: #fef2f2; }
+        .list { list-style: none; padding: 0; margin: 16px 0 0; }
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 4px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 14px;
+        }
+        .left { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+        .done { text-decoration: line-through; color: #9ca3af; }
     </style>
 </head>
 <body>
-<div class="panel">
-    <h1>Spring Boot 前后端测试</h1>
-    <p>点击按钮，向后端请求数据。</p>
-    <div id="result">等待请求……</div>
-    <button onclick="loadMessage()">请求后端接口</button>
-</div>
+    <div class="card">
+        <h1>简易待办清单</h1>
+        <div class="sub">内存暂存 · 无需数据库 · 重启后恢复初始示例</div>
+        <div class="row">
+            <input type="text" id="todoInput" placeholder="输入待办事项，按回车添加..." onkeydown="if(event.key==='Enter') addTodo()">
+            <button onclick="addTodo()">添加</button>
+        </div>
+        <ul class="list" id="todoList"></ul>
+    </div>
 
-<script>
-    async function loadMessage() {
-        const result = document.getElementById("result");
-        result.textContent = "正在请求……";
+    <script>
+        const API_URL = '/api/messages';
 
-        try {
-            const response = await fetch("/api/message");
-            if (!response.ok) {
-                throw new Error("HTTP " + response.status);
-            }
-            const data = await response.json();
-            result.innerHTML = `
-                <div class="status">${data.title}</div>
-                <div>${data.message}</div>
-                <div>接口状态：${data.status}</div>
-            `;
-        } catch (error) {
-            result.textContent = "请求失败：" + error.message;
+        async function loadTodos() {
+            const res = await fetch(API_URL);
+            const list = await res.json();
+            const ul = document.getElementById('todoList');
+            ul.innerHTML = list.map(item => `
+                <li class="item">
+                    <div class="left" onclick="toggleTodo(${item.id})">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleTodo(${item.id})">
+                        <span class="${item.done ? 'done' : ''}">${escapeHtml(item.title)}</span>
+                    </div>
+                    <button class="danger" onclick="delTodo(${item.id})">删除</button>
+                </li>
+            `).join('');
         }
-    }
-</script>
+
+        async function addTodo() {
+            const input = document.getElementById('todoInput');
+            const title = input.value.trim();
+            if (!title) return;
+            await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title })
+            });
+            input.value = '';
+            loadTodos();
+        }
+
+        async function toggleTodo(id) {
+            await fetch(`${API_URL}/${id}/toggle`, { method: 'PATCH' });
+            loadTodos();
+        }
+
+        async function delTodo(id) {
+            await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+            loadTodos();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        loadTodos();
+    </script>
 </body>
 </html>
