@@ -211,15 +211,15 @@ public class SecurityReportAnalyzer {
                 <title>综合安全检测报告</title>
                 <style>
                 *{box-sizing:border-box}body{margin:0;padding:28px 2%;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f5f7fa;color:#344054}
-                .container{width:96%;max-width:1800px;margin:auto}h1{color:#263445}
+                .container{width:96%%;max-width:1800px;margin:auto}h1{color:#263445}
                 h2{margin-top:30px;border-left:4px solid #9aafc5;padding-left:10px;color:#34495e}
                 .subtitle{color:#7b8794;margin-bottom:24px}.status{padding:18px 22px;border-radius:8px;font-weight:bold;margin:20px 0;background:#eaf3ed;color:#477457;border:1px solid #d5e7da}
                 .status.failed{background:#f8eded;color:#985858;border-color:#ecdada}
                 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
                 .card{background:#fff;padding:18px;border:1px solid #e8edf2;border-radius:8px}
                 .number{font-size:28px;font-weight:bold;margin-top:8px;color:#526b83}
-                .table-wrap{width:100%;overflow-x:auto;margin-top:12px;background:#fff;border:1px solid #e5eaf0;border-radius:8px}
-                table{width:100%;min-width:1000px;border-collapse:collapse;font-size:13px;overflow-wrap:anywhere}
+                .table-wrap{width:100%%;overflow-x:auto;margin-top:12px;background:#fff;border:1px solid #e5eaf0;border-radius:8px}
+                table{width:100%%;min-width:1000px;border-collapse:collapse;font-size:13px;overflow-wrap:anywhere}
                 th,td{padding:12px 10px;border:1px solid #e7ebf0;text-align:center;vertical-align:middle;line-height:1.6}
                 th{background:#eaf0f5;color:#46586a;white-space:nowrap}tr:nth-child(even){background:#f8fafc}
                 .empty{text-align:center;color:#7b8794;padding:22px}.fold-section{margin-top:14px;border:1px solid #e1e7ee;border-radius:8px;background:#fff;overflow:hidden}
