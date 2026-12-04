@@ -210,7 +210,7 @@ public class SecurityReportAnalyzer {
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>综合安全检测报告</title>
                 <style>
-                *{box-sizing:border-box}body{margin:0;padding:28px 2%;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f5f7fa;color:#344054}
+                *{box-sizing:border-box}body{margin:0;padding:28px 2%%;font-family:"Microsoft YaHei",Arial,sans-serif;background:#f5f7fa;color:#344054}
                 .container{width:96%%;max-width:1800px;margin:auto}h1{color:#263445}
                 h2{margin-top:30px;border-left:4px solid #9aafc5;padding-left:10px;color:#34495e}
                 .subtitle{color:#7b8794;margin-bottom:24px}.status{padding:18px 22px;border-radius:8px;font-weight:bold;margin:20px 0;background:#eaf3ed;color:#477457;border:1px solid #d5e7da}
