@@ -228,7 +228,6 @@ public class SecurityReportAnalyzer {
                 .footer{color:#8a95a3;margin-top:28px;font-size:12px;text-align:center}
                 </style></head><body><div class="container">
                 <h1>综合安全检测报告</h1>
-                <div class="subtitle">由 Jenkins 流水线自动生成，包含 Semgrep 源代码扫描与 Trivy 镜像漏洞扫描结果。</div>
                 <div class="status %s">%s</div>
                 <div class="cards">
                 <div class="card">Trivy 漏洞总数<div class="number">%d</div></div>
@@ -242,7 +241,7 @@ public class SecurityReportAnalyzer {
                 <h2>三、Semgrep 源代码问题统计</h2><div class="table-wrap"><table><tr><th>问题等级</th><th>数量</th></tr>%s</table></div>
                 <h2>四、Semgrep 问题详情</h2><div class="table-wrap"><table><tr><th>规则编号</th><th>等级</th><th>文件</th><th>行号</th><th>问题描述</th><th>修复建议</th><th>处理状态</th></tr>%s</table></div>
                 <h2>五、Semgrep 扫描错误</h2><ul>%s</ul>
-                <div class="footer">报告由 SecurityReportAnalyzer.java 自动生成。</div></div></body></html>
+                </div></body></html>
                 """.formatted(cssStatus, status, ti.size(), si.size(), high, sc.get("ERROR"),
                 summary(tc, TRIVY_LEVELS),
                 rows(main, List.of("id","severity","package","version","fixed_version","whitelisted"), "未发现严重、高危或其他等级漏洞"),

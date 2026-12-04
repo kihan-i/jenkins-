@@ -2,11 +2,8 @@ package com.example.demo.controller;
 
 import org.springframework.web.bind.annotation.*;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 //import java.sql.Statement;
-import java.sql.Connection;
-import java.sql.ResultSet;
+
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicLong;
